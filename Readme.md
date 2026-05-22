@@ -10,7 +10,7 @@
 
 \## Project Description
 
-This project implements a customer segmentation solution using K-Means clustering on e-commerce purchase data. The segmentation is based on Recency, Frequency, and Monetary (RFM) analysis. The results are visualized through an interactive Streamlit web application, allowing users to explore different customer segments and their characteristics.
+This project implements a customer segmentation solution using K-Means clustering on e-commerce purchase data. The segmentation is based on Recency, Frequency, and Monetary (RFM) analysis. The results are visualized through a web dashboard that can run locally with Streamlit and on Vercel through the FastAPI entrypoint in `app.py`.
 
 
 
@@ -20,7 +20,7 @@ This project implements a customer segmentation solution using K-Means clusterin
 
 \-   \*\*K-Means Clustering\*\*: Groups customers into distinct segments based on their RFM scores.
 
-\-   \*\*Interactive Dashboard\*\*: A Streamlit application provides a user-friendly interface to visualize:
+\-   \*\*Interactive Dashboard\*\*: A web dashboard provides a user-friendly interface to visualize:
 
 &#x20;   -   Key Performance Indicators (KPIs) for overall customer base.
 
@@ -40,7 +40,9 @@ This project implements a customer segmentation solution using K-Means clusterin
 
 \-   \*\*scikit-learn\*\*: For K-Means clustering and feature scaling (`StandardScaler`).
 
-\-   \*\*Streamlit\*\*: For creating interactive web applications.
+\-   \*\*Streamlit\*\*: For local Streamlit usage.
+
+\-   \*\*FastAPI\*\*: For the Vercel-compatible deployment entrypoint.
 
 \-   \*\*Plotly\*\*: For interactive data visualizations within the dashboard.
 
@@ -121,6 +123,10 @@ streamlit run app.py
 ```
 
 This will open the dashboard in your default web browser.
+
+### 4. Deploy on Vercel
+
+Vercel should now detect the top-level `app` variable exported from `app.py` and deploy the FastAPI dashboard directly.
 
 
 
