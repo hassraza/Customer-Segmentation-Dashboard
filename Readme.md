@@ -112,21 +112,41 @@ pip install -r requirements.txt
 
 
 
-\### 3. Run the Streamlit Dashboard
+### 3. Run Locally (Streamlit)
 
-After activating your virtual environment and installing dependencies, run the Streamlit application:
+After activating your virtual environment and installing dependencies, you can run the original Streamlit dashboard locally (recommended for interactive development):
 
 ```bash
-
 streamlit run app.py
-
 ```
 
-This will open the dashboard in your default web browser.
+This opens the Streamlit UI in your browser and provides the full interactive controls used during development.
 
-### 4. Deploy on Vercel
+### 4. Run Locally (FastAPI)
 
-Vercel should now detect the top-level `app` variable exported from `app.py` and deploy the FastAPI dashboard directly.
+The repository now includes a Vercel-friendly FastAPI entrypoint. To run it locally with Uvicorn:
+
+```bash
+# install dev deps if you haven't already
+pip install -r requirements.txt
+
+# run the app on http://127.0.0.1:8000
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
+```
+
+Open `http://127.0.0.1:8000` to view the FastAPI-rendered dashboard.
+
+### 5. Deploy on Vercel
+
+Vercel will look for a top-level `app` variable in `app.py`. The `app` FastAPI instance is exported and ready for Vercel's Python runtime. To deploy:
+
+1. Push your code to GitHub.
+2. Connect the repository to Vercel and ensure the project uses the Python runtime.
+3. Vercel will install packages from `requirements.txt` and start the function using the FastAPI `app` entrypoint.
+
+Notes:
+- If you prefer the original Streamlit experience in the cloud, consider Streamlit Community Cloud or Hugging Face Spaces instead — Streamlit apps require a different runtime than simple ASGI apps.
+- If your deployment target requires a different server (Gunicorn, Daphne), add it to `requirements.txt` and update your deployment configuration.
 
 
 
