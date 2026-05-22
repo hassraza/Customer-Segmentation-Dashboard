@@ -1,0 +1,30 @@
+print("""# Virtual environment folders
+venc/
+env/
+.venv/
+
+# Python byte-code files
+__pycache__/
+*.pyc
+
+# Jupyter notebook files
+.ipynb_checkpoints/
+
+# IDE folders and files
+.vscode/
+.idea/
+
+# Operating System junk files
+.DS_Store
+Thumbs.db
+
+# Data files (uncomment to ignore)
+# *.csv
+# *.pkl
+
+# Kaggle API key
+kaggle.json
+
+# Streamlit secrets (if applicable)
+.streamlit/secrets.toml
+""")
